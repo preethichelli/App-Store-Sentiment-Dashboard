@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SentimentPulse | AI Insights</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e4e2e4",
+                        "primary-fixed-dim": "#adc6ff",
+                        "secondary-fixed": "#e2dfff",
+                        "on-background": "#1b1b1d",
+                        "tertiary": "#9e3d00",
+                        "on-tertiary-fixed-variant": "#7c2e00",
+                        "tertiary-fixed-dim": "#ffb595",
+                        "secondary-container": "#6664e4",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#c2c1ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#414755",
+                        "on-primary-fixed": "#001a41",
+                        "on-primary-fixed-variant": "#004493",
+                        "primary-fixed": "#d8e2ff",
+                        "on-tertiary-fixed": "#351000",
+                        "error": "#ba1a1a",
+                        "primary-container": "#0070eb",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#303032",
+                        "on-secondary-fixed-variant": "#3631b4",
+                        "error-container": "#ffdad6",
+                        "background": "#fcf8fb",
+                        "outline-variant": "#c1c6d7",
+                        "surface-container": "#f0edef",
+                        "on-tertiary-container": "#fffbff",
+                        "on-secondary-container": "#fffbff",
+                        "surface-container-low": "#f6f3f5",
+                        "primary": "#0058bc",
+                        "inverse-primary": "#adc6ff",
+                        "on-secondary-fixed": "#0c006a",
+                        "surface-bright": "#fcf8fb",
+                        "on-surface": "#1b1b1d",
+                        "secondary": "#4c4aca",
+                        "surface": "#fcf8fb",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#c64f00",
+                        "outline": "#717786",
+                        "surface-tint": "#005bc1",
+                        "on-secondary": "#ffffff",
+                        "surface-container-highest": "#e4e2e4",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#dcd9dc",
+                        "tertiary-fixed": "#ffdbcc",
+                        "inverse-on-surface": "#f3f0f2",
+                        "surface-container-high": "#eae7ea",
+                        "on-primary-container": "#fefcff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "stack-xs": "4px",
+                        "gutter": "24px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "margin-desktop": "64px",
+                        "stack-xl": "48px",
+                        "margin-tablet": "40px",
+                        "columns": "12",
+                        "stack-lg": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-sm": ["JetBrains Mono"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-md": ["JetBrains Mono"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["13px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #F2F2F7;
+            color: #1b1b1d;
+            overflow-x: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #E5E5EA;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .chart-path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: draw 3s ease-out forwards;
+        }
+        @keyframes draw {
+            to { stroke-dashoffset: 0; }
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md" data-page="ai-insights">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-screen w-[280px] bg-surface-bright border-r border-outline-variant flex flex-col py-stack-lg z-50">
+<div class="px-gutter mb-stack-xl">
+<div class="flex items-center gap-stack-sm">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface">Sentiment Engine</h1>
+<p class="text-on-surface-variant font-label-sm text-label-sm uppercase">Product Insights</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-stack-md space-y-stack-xs">
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md">Overview</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined">rate_review</span>
+<span class="font-body-md">Reviews</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="font-body-md">Trends</span>
+</a>
+<!-- Active Tab -->
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-primary border-l-4 border-primary bg-primary-fixed/10 transition-colors rounded-r-lg group" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<span class="font-body-md font-semibold">AI Insights</span>
+</a>
+</nav>
+<div class="mt-auto px-stack-md space-y-stack-xs">
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md">Settings</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-md">Support</span>
+</a>
+</div>
+</aside>
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 right-0 h-16 ml-[280px] px-gutter w-[calc(100%-280px)] bg-surface-container-lowest border-b border-outline-variant flex justify-between items-center z-40">
+<div class="flex items-center flex-1 max-w-xl relative">
+<span class="material-symbols-outlined absolute left-3 text-outline">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg pl-10 pr-4 py-2 font-body-sm focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none" placeholder="Search insights, themes, or tickets..." type="text"/>
+</div>
+<div class="flex items-center gap-stack-lg ml-gutter">
+<button class="relative text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full border-2 border-surface-container-lowest"></span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center gap-stack-sm cursor-pointer group">
+<img class="w-9 h-9 rounded-full object-cover ring-2 ring-transparent group-hover:ring-primary transition-all" data-alt="A professional headshot of a senior data scientist with a confident expression, wearing a minimalist neutral blazer. The lighting is crisp and cool, reflecting a modern corporate office environment with a blurred high-tech background. High-quality digital photography with sharp focus and professional color grading." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADp5G1EWrsiOx_Tue9t7UAgBN3-DkgtaFYgIWOagDZuR6-XM8VHzFW4r0lqD9BUEcN2vI8xEyjBuqqRXJl2AoSlMEbYdqvwAEnaczQebxan0YDSqPeyP41crVK1UcJbtlZXaEt2kuD6Yc82RjJ_iXELxIC8f-hP1yt9S94I6quZuTHfGhbZOYpAf78YESDJ4zV23UURs7so1kjvn15bX14Np2VdRmZa2ezx0cyIUx-W-KbgWG-4hyV"/>
+<div class="hidden lg:block text-right">
+<p class="font-label-md text-label-md font-bold">Alex Chen</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Principal Analyst</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-[280px] pt-24 pb-stack-xl px-margin-desktop min-h-screen">
+<!-- Hero Section -->
+<section class="mb-stack-xl">
+<div class="max-w-4xl">
+<h2 id="insight-title" class="font-display-lg text-display-lg mb-stack-sm text-on-background">AI Insights</h2>
+<p id="insight-description" class="font-body-lg text-body-lg text-on-surface-variant mb-stack-lg max-w-2xl">
+                    Query your organization's entire sentiment landscape using RAG-powered intelligence.
+                </p>
+<div class="relative group">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary to-secondary-container rounded-xl blur opacity-15 group-focus-within:opacity-30 transition duration-500"></div>
+<div class="relative bg-white border border-outline-variant rounded-xl flex items-center p-stack-sm shadow-sm">
+<span class="material-symbols-outlined ml-stack-sm text-primary">auto_awesome</span>
+<input id="insight-query-input" class="flex-1 bg-transparent border-none focus:ring-0 font-body-lg px-stack-md text-on-surface" placeholder="Ask the Data: 'Why are churn rates increasing in the APAC region?'" type="text"/>
+<button id="generate-insight-button" class="bg-primary text-on-primary px-stack-lg py-stack-sm rounded-lg font-label-md text-label-md hover:bg-primary-container transition-colors flex items-center gap-stack-sm">
+                            Generate Insight
+                            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Top UX Improvements -->
+<section class="mb-stack-xl">
+<div class="flex items-center justify-between mb-stack-lg">
+<h3 class="font-headline-md text-headline-md">Top 3 UX Improvements</h3>
+<button class="text-primary font-label-md text-label-md hover:underline">View Roadmap</button>
+</div>
+<div id="insight-response" class="mb-stack-md"></div>
+<div id="insights-list" class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="glass-card p-stack-lg rounded-xl flex flex-col hover:border-primary/30 transition-all group">
+<div class="flex items-start justify-between mb-stack-md">
+<div class="w-12 h-12 bg-primary-fixed/30 text-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined">login</span>
+</div>
+<span class="bg-error-container text-on-error-container px-stack-sm py-0.5 rounded-full font-label-sm text-label-sm">High Priority</span>
+</div>
+<h4 class="font-headline-sm text-[18px] font-bold mb-stack-sm">Redesign Login Flow</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-stack-lg flex-1">
+                        42% of support tickets report friction during 2FA setup. Simplify the multi-factor handshake to reduce abandonment during onboarding.
+                    </p>
+<a class="flex items-center gap-stack-xs text-primary font-label-md text-label-md group-hover:gap-stack-sm transition-all" href="#">
+                        View Evidence <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+</a>
+</div>
+<!-- Card 2 -->
+<div class="glass-card p-stack-lg rounded-xl flex flex-col hover:border-primary/30 transition-all group">
+<div class="flex items-start justify-between mb-stack-md">
+<div class="w-12 h-12 bg-secondary-fixed/30 text-secondary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined">search</span>
+</div>
+<span class="bg-surface-container-highest text-on-surface-variant px-stack-sm py-0.5 rounded-full font-label-sm text-label-sm">Medium</span>
+</div>
+<h4 class="font-headline-sm text-[18px] font-bold mb-stack-sm">Search Filter Hierarchy</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-stack-lg flex-1">
+                        Users are struggling with "hidden" filters in mobile view. Correlated with 15% lower search success rates on iOS devices.
+                    </p>
+<a class="flex items-center gap-stack-xs text-primary font-label-md text-label-md group-hover:gap-stack-sm transition-all" href="#">
+                        View Evidence <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+</a>
+</div>
+<!-- Card 3 -->
+<div class="glass-card p-stack-lg rounded-xl flex flex-col hover:border-primary/30 transition-all group">
+<div class="flex items-start justify-between mb-stack-md">
+<div class="w-12 h-12 bg-tertiary-fixed/30 text-tertiary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<span class="bg-error-container text-on-error-container px-stack-sm py-0.5 rounded-full font-label-sm text-label-sm">Critical</span>
+</div>
+<h4 class="font-headline-sm text-[18px] font-bold mb-stack-sm">Checkout Latency</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-stack-lg flex-1">
+                        Payment processing is exceeding 8s in the EU zone. Semantic analysis shows "frustration" and "timeout" keywords increasing.
+                    </p>
+<a class="flex items-center gap-stack-xs text-primary font-label-md text-label-md group-hover:gap-stack-sm transition-all" href="#">
+                        View Evidence <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Insights Grid -->
+<div class="bento-grid">
+<!-- Correlated Sentiment Trend -->
+<div class="col-span-12 lg:col-span-8 glass-card p-stack-lg rounded-xl">
+<div class="flex items-center justify-between mb-stack-lg">
+<div>
+<h3 class="font-headline-md text-headline-md">Correlated Sentiment Trend</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">AI Prediction vs. Actual User Sentiment (30-day window)</p>
+</div>
+<div class="flex gap-stack-md">
+<div class="flex items-center gap-stack-xs">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="font-label-sm text-label-sm">Actual</span>
+</div>
+<div class="flex items-center gap-stack-xs">
+<span class="w-3 h-3 rounded-full bg-secondary border-2 border-secondary/20"></span>
+<span class="font-label-sm text-label-sm">AI Predicted</span>
+</div>
+</div>
+</div>
+<div class="h-[300px] w-full relative pt-stack-xl">
+<!-- SVG Chart -->
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none">
+<!-- Grid Lines -->
+<line stroke="#E5E5EA" stroke-dasharray="4" x1="0" x2="100%" y1="0%" y2="0%"></line>
+<line stroke="#E5E5EA" stroke-dasharray="4" x1="0" x2="100%" y1="25%" y2="25%"></line>
+<line stroke="#E5E5EA" stroke-dasharray="4" x1="0" x2="100%" y1="50%" y2="50%"></line>
+<line stroke="#E5E5EA" stroke-dasharray="4" x1="0" x2="100%" y1="75%" y2="75%"></line>
+<line stroke="#E5E5EA" x1="0" x2="100%" y1="100%" y2="100%"></line>
+<!-- AI Prediction Path -->
+<path class="chart-path" d="M0 80 Q 200 40, 400 60 T 800 20 T 1200 50" fill="none" stroke="#4c4aca" stroke-opacity="0.4" stroke-width="2"></path>
+<!-- Actual Path -->
+<path class="chart-path" d="M0 85 Q 200 45, 400 70 T 800 15 T 1200 55" fill="none" stroke="#0058bc" stroke-width="3"></path>
+</svg>
+<!-- Labels -->
+<div class="absolute -left-8 top-0 h-full flex flex-col justify-between text-[10px] text-outline font-label-sm uppercase">
+<span>1.0</span>
+<span>0.5</span>
+<span>0.0</span>
+<span>-0.5</span>
+<span>-1.0</span>
+</div>
+</div>
+</div>
+<!-- Logic Context (RAG) Panel -->
+<div class="col-span-12 lg:col-span-4 glass-card p-stack-lg rounded-xl bg-surface-container-low/50">
+<div class="flex items-center gap-stack-sm mb-stack-lg">
+<span class="material-symbols-outlined text-primary">hub</span>
+<h3 class="font-headline-sm text-headline-sm">Logic Context (RAG)</h3>
+</div>
+<div class="space-y-stack-lg">
+<!-- Vector Store Health -->
+<div>
+<div class="flex justify-between items-center mb-stack-xs">
+<span class="font-label-md text-label-md">Vector Store</span>
+<span class="text-primary font-label-sm text-label-sm">Operational</span>
+</div>
+<div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full w-[94%]"></div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-stack-sm">1.2M embeddings indexed. Re-indexing in 4h.</p>
+</div>
+<!-- Data Sources -->
+<div>
+<span class="font-label-md text-label-md block mb-stack-sm">Connected Sources</span>
+<div class="flex flex-wrap gap-stack-sm">
+<div class="flex items-center gap-stack-xs bg-white border border-outline-variant px-stack-sm py-1 rounded">
+<span class="material-symbols-outlined text-[16px]">apps</span>
+<span class="font-label-sm text-label-sm">App Store</span>
+</div>
+<div class="flex items-center gap-stack-xs bg-white border border-outline-variant px-stack-sm py-1 rounded">
+<span class="material-symbols-outlined text-[16px]">support_agent</span>
+<span class="font-label-sm text-label-sm">Zendesk</span>
+</div>
+<div class="flex items-center gap-stack-xs bg-white border border-outline-variant px-stack-sm py-1 rounded">
+<span class="material-symbols-outlined text-[16px]">chat</span>
+<span class="font-label-sm text-label-sm">Twitter (X)</span>
+</div>
+</div>
+</div>
+<!-- Performance Metrics -->
+<div class="grid grid-cols-2 gap-stack-md pt-stack-sm border-t border-outline-variant">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Latency</p>
+<p class="font-headline-md text-headline-md text-primary">240ms</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Precision</p>
+<p class="font-headline-md text-headline-md text-primary">98.2%</p>
+</div>
+</div>
+<button class="w-full py-stack-sm border border-primary text-primary rounded-lg font-label-md text-label-md hover:bg-primary-fixed/10 transition-colors">
+                        Inspect System Logs
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Atmosphere Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.glass-card');
+            cards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
+                });
+            });
+        });
+    </script>
+<script src="/app.js"></script>
+</body></html>

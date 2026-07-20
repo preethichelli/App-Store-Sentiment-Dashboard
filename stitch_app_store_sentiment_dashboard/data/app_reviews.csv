@@ -1,0 +1,16 @@
+review,rating,title,version,device,platform,date
+"The app crashes immediately after I tap Sign In. I cannot access my account.",1,"Crash after sign in",2.4.1,"iPhone 13","iOS 17.1",2026-07-12
+"The latest release is fast and the analytics charts are much easier to understand.",5,"Great analytics update",2.4.1,"iPhone 15","iOS 18.0",2026-07-13
+"Notifications arrive hours late, so I miss important account alerts.",2,"Delayed notifications",2.4.1,"iPhone 12","iOS 17.6",2026-07-13
+"Checkout freezes after I select a payment method. Please fix this quickly.",1,"Payment screen freezes",2.4.0,"iPhone 14 Pro","iOS 17.5",2026-07-14
+"Everything loads much faster than before. The new dashboard is excellent.",5,"Smooth and fast",2.4.1,"iPad Air","iPadOS 17.6",2026-07-14
+"Battery drain is severe after the last update. My phone loses thirty percent in an hour.",2,"Battery drain",2.4.0,"iPhone 13 Mini","iOS 17.5",2026-07-15
+"Login keeps returning me to the welcome screen even though my password is correct.",1,"Login loop",2.4.1,"iPhone 11","iOS 17.4",2026-07-15
+"I like the new filters and the results are accurate. Nice improvement.",4,"Useful filters",2.3.9,"Pixel 8","Android 15",2026-07-16
+"The interface stutters whenever I switch tabs. It was smooth in the previous version.",2,"Laggy navigation",2.4.0,"Samsung Galaxy S23","Android 14",2026-07-16
+"Customer support links are easy to find and the onboarding flow is clear.",4,"Easy to use",2.4.1,"iPhone 15 Pro","iOS 18.0",2026-07-17
+"The app closes when I upload a receipt. This blocks my work every day.",1,"Crash during upload",2.4.1,"Pixel 7","Android 14",2026-07-17
+"Search is much more responsive now and I can find reports quickly.",5,"Search improved",2.4.1,"iPhone 14","iOS 17.6",2026-07-18
+"The text is too small on my tablet and there is no option to increase it.",3,"Accessibility request",2.4.0,"iPad Pro","iPadOS 17.5",2026-07-18
+"I was charged twice for the subscription. Please investigate the billing issue.",1,"Duplicate charge",2.4.1,"iPhone 12","iOS 17.6",2026-07-19
+"Reliable app overall. I use it every day and the latest update fixed my earlier problems.",5,"Reliable daily app",2.4.1,"Samsung Galaxy S24","Android 15",2026-07-20

@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>SentimentPulse | Unified Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Hanken+Grotesk:wght@600;700;800&family=JetBrains+Mono:wght@500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-variant": "#e4e2e4",
+            "primary-fixed-dim": "#adc6ff",
+            "secondary-fixed": "#e2dfff",
+            "on-background": "#1b1b1d",
+            tertiary: "#9e3d00",
+            "on-tertiary-fixed-variant": "#7c2e00",
+            "tertiary-fixed-dim": "#ffb595",
+            "secondary-container": "#6664e4",
+            "on-error-container": "#93000a",
+            "secondary-fixed-dim": "#c2c1ff",
+            "surface-container-lowest": "#ffffff",
+            "on-surface-variant": "#414755",
+            "on-primary-fixed": "#001a41",
+            "on-primary-fixed-variant": "#004493",
+            "primary-fixed": "#d8e2ff",
+            "on-tertiary-fixed": "#351000",
+            error: "#ba1a1a",
+            "primary-container": "#0070eb",
+            "on-error": "#ffffff",
+            "inverse-surface": "#303032",
+            "on-secondary-fixed-variant": "#3631b4",
+            "error-container": "#ffdad6",
+            background: "#fcf8fb",
+            "outline-variant": "#c1c6d7",
+            "surface-container": "#f0edef",
+            "on-tertiary-container": "#fffbff",
+            "on-secondary-container": "#fffbff",
+            "surface-container-low": "#f6f3f5",
+            primary: "#0058bc",
+            "inverse-primary": "#adc6ff",
+            "on-secondary-fixed": "#0c006a",
+            "surface-bright": "#fcf8fb",
+            "on-surface": "#1b1b1d",
+            secondary: "#4c4aca",
+            surface: "#fcf8fb",
+            "on-primary": "#ffffff",
+            "tertiary-container": "#c64f00",
+            outline: "#717786",
+            "surface-tint": "#005bc1",
+            "on-secondary": "#ffffff",
+            "surface-container-highest": "#e4e2e4",
+            "on-tertiary": "#ffffff",
+            "surface-dim": "#dcd9dc",
+            "tertiary-fixed": "#ffdbcc",
+            "inverse-on-surface": "#f3f0f2",
+            "surface-container-high": "#eae7ea",
+            "on-primary-container": "#fefcff"
+          },
+          borderRadius: {
+            DEFAULT: "0.125rem",
+            lg: "0.25rem",
+            xl: "0.5rem",
+            full: "0.75rem"
+          },
+          spacing: {
+            "container-max": "1440px",
+            "stack-xs": "4px",
+            gutter: "24px",
+            "stack-sm": "8px",
+            "stack-md": "16px",
+            "margin-desktop": "64px",
+            "stack-xl": "48px",
+            "margin-tablet": "40px",
+            columns: "12",
+            "stack-lg": "24px"
+          },
+          fontFamily: {
+            "body-md": ["Inter"],
+            "label-sm": ["JetBrains Mono"],
+            "display-lg": ["Hanken Grotesk"],
+            "headline-md": ["Hanken Grotesk"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["Hanken Grotesk"],
+            "label-md": ["JetBrains Mono"],
+            "body-sm": ["Inter"]
+          },
+          fontSize: {
+            "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+            "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.05em", fontWeight: "500" }],
+            "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "headline-md": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+            "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+            "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "label-md": ["13px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "500" }],
+            "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #fcf8fb; color: #1b1b1d; overflow-x: hidden; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; display: inline-block; vertical-align: middle; }
+    .sidebar-active { box-shadow: inset 4px 0 0 0 #0058bc; }
+    .review-card-hover:hover { border-color: rgba(0, 88, 188, 0.3); background-color: #fcf8fb; }
+    .glass-card { background: rgba(255, 255, 255, 0.9); border: 1px solid #E5E5EA; }
+    .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; }
+    .chart-grid { background-image: linear-gradient(#e5e5ea 1px, transparent 1px), linear-gradient(90deg, #e5e5ea 1px, transparent 1px); background-size: 40px 40px; }
+    .chart-path { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw 3s ease-out forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .view-panel.hidden { display: none; }
+    .view-panel { display: block; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
+    /* Settings theme overrides. Tailwind's palette is static, so these rules
+       deliberately cover the semantic surface/text classes used by the app. */
+    html.dark body, body.dashboard-dark { background: #10131a !important; color: #e6e9f0 !important; }
+    html.dark .bg-surface, html.dark .bg-surface-bright, html.dark .bg-surface-container-lowest, html.dark .bg-white, html.dark .glass-card, body.dashboard-dark .bg-surface, body.dashboard-dark .bg-surface-bright, body.dashboard-dark .bg-surface-container-lowest, body.dashboard-dark .bg-white, body.dashboard-dark .glass-card { background-color: #171b24 !important; }
+    html.dark .bg-surface-container, html.dark .bg-surface-container-low, html.dark .bg-surface-container-high, html.dark .bg-surface-container-highest, body.dashboard-dark .bg-surface-container, body.dashboard-dark .bg-surface-container-low, body.dashboard-dark .bg-surface-container-high, body.dashboard-dark .bg-surface-container-highest { background-color: #232936 !important; }
+    html.dark .text-on-background, html.dark .text-on-surface, body.dashboard-dark .text-on-background, body.dashboard-dark .text-on-surface { color: #f1f3f8 !important; }
+    html.dark .text-on-surface-variant, html.dark .text-outline, body.dashboard-dark .text-on-surface-variant, body.dashboard-dark .text-outline { color: #b8c0cf !important; }
+    html.dark .border-outline-variant, html.dark .border, body.dashboard-dark .border-outline-variant, body.dashboard-dark .border { border-color: #3c4658 !important; }
+    html.dark input, html.dark textarea, html.dark select, body.dashboard-dark input, body.dashboard-dark textarea, body.dashboard-dark select { background: #10131a !important; color: #f1f3f8 !important; border-color: #4c566a !important; }
+    html.dark .chart-grid, body.dashboard-dark .chart-grid { background-image: linear-gradient(#30394a 1px, transparent 1px), linear-gradient(90deg, #30394a 1px, transparent 1px); }
+    html.dark .review-card-hover:hover, body.dashboard-dark .review-card-hover:hover { background-color: #202735 !important; }
+    html.dark ::-webkit-scrollbar-thumb, body.dashboard-dark ::-webkit-scrollbar-thumb { background: #4c566a; }
+    body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body class="bg-surface text-on-background font-body-md overflow-x-hidden" data-page="overview">
+  <aside class="fixed left-0 top-0 h-screen w-[280px] bg-surface-bright border-r border-outline-variant flex flex-col py-stack-lg z-50">
+    <div class="px-gutter mb-stack-xl flex items-center gap-stack-sm">
+      <div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center text-on-primary">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+      </div>
+      <div>
+        <h1 class="font-headline-md text-headline-md font-bold text-on-surface">Sentiment Engine</h1>
+        <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Product Insights</p>
+      </div>
+    </div>
+    <nav class="flex-1 space-y-1 px-4">
+      <a data-nav-link="overview" class="flex items-center gap-3 px-4 py-3 text-primary border-l-4 border-primary bg-primary-fixed/10 font-body-md transition-colors" href="/overview">
+        <span class="material-symbols-outlined">dashboard</span>
+        <span>Overview</span>
+      </a>
+      <a data-nav-link="reviews" class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors font-body-md" href="/reviews">
+        <span class="material-symbols-outlined">rate_review</span>
+        <span>Reviews</span>
+      </a>
+      <a data-nav-link="trends" class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors font-body-md" href="/trends">
+        <span class="material-symbols-outlined">trending_up</span>
+        <span>Trends</span>
+      </a>
+      <a data-nav-link="ai-insights" class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors font-body-md" href="/ai-insights">
+        <span class="material-symbols-outlined">psychology</span>
+        <span>AI Insights</span>
+      </a>
+    </nav>
+    <div class="mt-auto px-4 space-y-1">
+      <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors font-body-md" href="#">
+        <span class="material-symbols-outlined">settings</span>
+        <span>Settings</span>
+      </a>
+      <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors font-body-md" href="#">
+        <span class="material-symbols-outlined">help</span>
+        <span>Support</span>
+      </a>
+    </div>
+  </aside>
+
+  <div class="ml-[280px] min-h-screen flex flex-col">
+    <header class="sticky top-0 z-40 flex justify-between items-center h-16 px-gutter bg-surface-container-lowest border-b border-outline-variant">
+      <div class="flex items-center flex-1 max-w-xl">
+        <div class="relative w-full">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+          <input class="w-full bg-surface-container-low border border-outline-variant rounded-lg py-2 pl-10 pr-4 text-body-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="Search sentiment, reviews, or user feedback..." type="text"/>
+        </div>
+      </div>
+      <div class="flex items-center gap-stack-md ml-stack-xl">
+        <h2 class="font-headline-sm text-headline-sm font-semibold text-on-background mr-stack-xl">Sentiment Dashboard</h2>
+        <div class="flex items-center gap-stack-sm">
+          <button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-high transition-all">
+            <span class="material-symbols-outlined">notifications</span>
+          </button>
+          <button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-high transition-all">
+            <span class="material-symbols-outlined">settings</span>
+          </button>
+          <div class="h-6 w-[1px] bg-outline-variant mx-2"></div>
+          <button data-admin-access type="button" class="flex items-center gap-2 rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-white hover:bg-primary-container transition-colors"><span class="material-symbols-outlined text-[18px]">admin_panel_settings</span>Admin Access</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 px-margin-desktop py-stack-xl max-w-[1440px]">
+      <section id="view-overview" class="view-panel">
+        <section class="grid grid-cols-12 gap-gutter mb-stack-xl">
+          <div class="col-span-12 md:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-lg transition-all hover:border-primary/30">
+            <p class="text-on-surface-variant font-label-md uppercase tracking-wider mb-stack-sm">Average Rating</p>
+            <div class="flex items-end gap-2">
+              <h3 id="avg-rating-value" class="font-display-lg text-display-lg text-primary">4.2</h3>
+              <div id="overview-rating-stars" class="flex mb-2 text-primary" aria-label="Average rating">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined">star_half</span>
+              </div>
+            </div>
+            <p class="text-body-sm text-outline mt-1">+0.3 from last release</p>
+          </div>
+          <div class="col-span-12 md:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-lg transition-all hover:border-primary/30">
+            <p class="text-on-surface-variant font-label-md uppercase tracking-wider mb-stack-sm">Positive Sentiment</p>
+            <div class="flex items-center gap-4">
+              <h3 id="positive-sentiment-value" class="font-display-lg text-display-lg text-on-surface">78%</h3>
+              <div class="flex-1 h-2 bg-surface-container-high rounded-full overflow-hidden">
+                <div id="positive-sentiment-bar" class="h-full bg-primary transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+            <p id="positive-sentiment-context" class="text-body-sm text-outline mt-1">Loading review data…</p>
+          </div>
+          <div class="col-span-12 md:col-span-4 bg-error-container border border-error/20 rounded-lg p-stack-lg transition-all">
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="text-on-error-container font-label-md uppercase tracking-wider mb-stack-sm">Critical Alerts</p>
+                <h3 id="critical-alerts-value" class="font-display-lg text-display-lg text-on-error-container">12</h3>
+              </div>
+              <span class="material-symbols-outlined text-error text-4xl" style="font-variation-settings: 'FILL' 1;">warning</span>
+            </div>
+            <p id="critical-alerts-context" class="text-body-sm text-on-error-container/80 mt-1 font-medium">Loading alerts…</p>
+          </div>
+        </section>
+
+        <section class="mb-stack-xl">
+          <div class="bg-primary-container/5 border border-primary/20 rounded-xl p-stack-lg relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-4 opacity-10">
+              <span class="material-symbols-outlined text-8xl">auto_awesome</span>
+            </div>
+            <div class="flex items-center gap-2 mb-stack-md">
+              <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+              <h4 class="font-headline-md text-headline-md text-on-surface">AI Executive Summary</h4>
+            </div>
+            <div class="flex flex-col md:flex-row gap-stack-xl">
+              <div class="flex-1">
+                <p id="summary-text" class="text-body-lg text-on-surface leading-relaxed">
+                  We detected a significant spike in <span class="font-bold text-primary">login-related crashes</span> specifically affecting users on <span class="bg-primary/10 px-1 rounded">iPhone 13</span> running iOS 17.1. Sentiment for the latest v2.4.0 patch has dropped by 14% in the "Reliability" category. Immediate resolution is recommended to prevent further churn.
+                </p>
+                <p id="overview-updated" class="text-body-sm text-outline mt-2">Updated just now</p>
+                <div class="mt-stack-lg flex gap-stack-sm">
+                  <button id="assign-dev-team-button" type="button" class="bg-primary text-white font-label-md px-stack-lg py-2 rounded-lg hover:brightness-110 transition-all flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px]">bug_report</span>
+                    Assign to Dev Team
+                  </button>
+                  <button id="view-full-logs-button" type="button" class="border border-primary text-primary font-label-md px-stack-lg py-2 rounded-lg hover:bg-primary/5 transition-all">View Full Logs</button>
+                </div>
+              </div>
+              <div class="w-full md:w-64 flex flex-col gap-2">
+                <div class="p-3 bg-white border border-outline-variant rounded-lg">
+                  <p class="text-label-sm text-outline mb-1">Impacted Users</p>
+                  <p id="overview-impacted-users" class="font-bold text-on-surface text-lg">—</p>
+                </div>
+                <div class="p-3 bg-white border border-outline-variant rounded-lg">
+                  <p id="overview-crash-rate-label" class="text-label-sm text-outline mb-1">Crash Rate</p>
+                  <p class="font-bold text-error text-lg">4.2% (↑ 2.1%)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid grid-cols-12 gap-gutter mb-stack-xl">
+          <div class="col-span-12 lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-lg">
+            <div class="flex justify-between items-center mb-stack-lg">
+              <h4 class="font-headline-md text-headline-md">Sentiment Trend (7 Days)</h4>
+              <div class="flex gap-2">
+                <span class="inline-flex items-center gap-1 text-label-sm text-primary"><span class="w-2 h-2 rounded-full bg-primary"></span> Positive</span>
+                <span class="inline-flex items-center gap-1 text-label-sm text-error"><span class="w-2 h-2 rounded-full bg-error"></span> Negative</span>
+              </div>
+            </div>
+            <div id="overview-trend-chart" class="h-64 flex items-end justify-between gap-4 px-4 pt-4" aria-label="Sentiment trend chart">
+              <div class="flex-1 flex flex-col items-center gap-2"><div class="w-full bg-surface-container-high rounded-t-sm flex flex-col-reverse overflow-hidden" style="height: 100%"><div class="bg-primary/80" style="height: 70%"></div><div class="bg-error/80" style="height: 10%"></div></div><span class="text-label-sm text-outline">Mon</span></div>
+              <div class="flex-1 flex flex-col items-center gap-2"><div class="w-full bg-surface-container-high rounded-t-sm flex flex-col-reverse overflow-hidden" style="height: 100%"><div class="bg-primary/80" style="height: 65%"></div><div class="bg-error/80" style="height: 15%"></div></div><span class="text-label-sm text-outline">Tue</span></div>
+              <div class="flex-1 flex flex-col items-center gap-2"><div class="w-full bg-surface-container-high rounded-t-sm flex flex-col-reverse overflow-hidden" style="height: 100%"><div class="bg-primary/80" style="height: 75%"></div><div class="bg-error/80" style="height: 5%"></div></div><span class="text-label-sm text-outline">Wed</span></div>
+              <div class="flex-1 flex flex-col items-center gap-2"><div class="w-full bg-surface-container-high rounded-t-sm flex flex-col-reverse overflow-hidden" style="height: 100%"><div class="bg-primary/80" style="height: 40%"></div><div class="bg-error/80" style="height: 40%"></div></div><span class="text-label-sm text-outline">Thu</span></div>
+              <div class="flex-1 flex flex-col items-center gap-2"><div class="w-full bg-surface-container-high rounded-t-sm flex flex-col-reverse overflow-hidden" style="height: 100%"><div class="bg-primary/80" style="height: 55%"></div><div class="bg-error/80" style="height: 25%"></div></div><span class="text-label-sm text-outline">Fri</span></div>
+              <div class="flex-1 flex flex-col items-center gap-2"><div class="w-full bg-surface-container-high rounded-t-sm flex flex-col-reverse overflow-hidden" style="height: 100%"><div class="bg-primary/80" style="height: 80%"></div><div class="bg-error/80" style="height: 10%"></div></div><span class="text-label-sm text-outline">Sat</span></div>
+              <div class="flex-1 flex flex-col items-center gap-2"><div class="w-full bg-surface-container-high rounded-t-sm flex flex-col-reverse overflow-hidden" style="height: 100%"><div class="bg-primary/80" style="height: 85%"></div><div class="bg-error/80" style="height: 5%"></div></div><span class="text-label-sm text-outline">Sun</span></div>
+            </div>
+          </div>
+          <div class="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-lg">
+            <h4 class="font-headline-md text-headline-md mb-stack-lg">Quick Actions</h4>
+            <div class="space-y-3">
+              <button id="overview-version-filter" type="button" class="w-full flex items-center justify-between p-3 border border-outline-variant rounded-lg hover:bg-surface-container-low transition-all group">
+                <div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">filter_list</span><span class="font-body-md">Filter by Version</span></div><span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+              </button>
+              <button id="overview-ios-filter" type="button" class="w-full flex items-center justify-between p-3 border border-outline-variant rounded-lg hover:bg-surface-container-low transition-all group">
+                <div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">devices</span><span class="font-body-md">iOS Segment Analysis</span></div><span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+              </button>
+              <button id="overview-unresolved-filter" type="button" class="w-full flex items-center justify-between p-3 border border-outline-variant rounded-lg hover:bg-surface-container-low transition-all group">
+                <div class="flex items-center justify-between w-full pr-4"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">mark_chat_unread</span><span class="font-body-md">Unresolved Feedback</span></div><span class="bg-error text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">24</span></div><span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+              </button>
+              <button id="overview-export-report" type="button" class="w-full flex items-center justify-between p-3 border border-outline-variant rounded-lg hover:bg-surface-container-low transition-all group">
+                <div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">file_download</span><span class="font-body-md">Export PDF Report</span></div><span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="flex justify-between items-center mb-stack-lg">
+            <h4 class="font-headline-md text-headline-md">Recent Negative Feedback</h4>
+            <button id="overview-view-all-feedback" type="button" class="text-primary font-label-md hover:underline">View All Critical Feedback</button>
+          </div>
+          <div id="overview-negative-feedback" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md flex flex-col transition-all hover:shadow-sm">
+              <div class="flex justify-between items-start mb-2"><div class="flex text-error text-sm"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span></div><span class="text-label-sm text-outline">2h ago</span></div>
+              <p class="text-on-surface font-semibold mb-1">Crashing on startup</p>
+              <p class="text-body-sm text-on-surface-variant flex-1 italic">“Ever since the update, the app won't even open on my iPhone 13. Just a black screen then it closes. Very frustrating.”</p>
+              <div class="mt-stack-md flex flex-wrap gap-2"><span class="bg-error/10 text-error text-[10px] font-bold px-2 py-0.5 rounded uppercase border border-error/20">Bug</span><span class="bg-surface-container-high text-on-surface-variant text-[10px] font-bold px-2 py-0.5 rounded uppercase">iOS 17.1</span><span class="bg-surface-container-high text-on-surface-variant text-[10px] font-bold px-2 py-0.5 rounded uppercase">v2.4.0</span></div>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md flex flex-col transition-all hover:shadow-sm">
+              <div class="flex justify-between items-start mb-2"><div class="flex text-error text-sm"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span></div><span class="text-label-sm text-outline">5h ago</span></div>
+              <p class="text-on-surface font-semibold mb-1">Super laggy interface</p>
+              <p class="text-body-sm text-on-surface-variant flex-1 italic">“The scrolling in the main feed is extremely jerky. It feels like the frame rate dropped significantly. Used to be smooth.”</p>
+              <div class="mt-stack-md flex flex-wrap gap-2"><span class="bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] font-bold px-2 py-0.5 rounded uppercase border border-tertiary/20">Performance</span><span class="bg-surface-container-high text-on-surface-variant text-[10px] font-bold px-2 py-0.5 rounded uppercase">iPhone 14 Pro</span></div>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md flex flex-col transition-all hover:shadow-sm">
+              <div class="flex justify-between items-start mb-2"><div class="flex text-error text-sm"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span></div><span class="text-label-sm text-outline">8h ago</span></div>
+              <p class="text-on-surface font-semibold mb-1">Login loop</p>
+              <p class="text-body-sm text-on-surface-variant flex-1 italic">“Tried logging in three times. It just keeps sending me back to the welcome screen. Can't access my data at all.”</p>
+              <div class="mt-stack-md flex flex-wrap gap-2"><span class="bg-error/10 text-error text-[10px] font-bold px-2 py-0.5 rounded uppercase border border-error/20">Bug</span><span class="bg-surface-container-high text-on-surface-variant text-[10px] font-bold px-2 py-0.5 rounded uppercase">Authentication</span></div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section id="view-reviews" class="view-panel hidden">
+        <div class="flex flex-col gap-stack-lg mb-stack-xl">
+          <div class="flex justify-between items-end">
+            <div>
+              <h3 id="review-title" class="font-headline-lg text-headline-lg text-on-surface">Review Analysis</h3>
+              <p class="text-on-surface-variant text-body-md">Analyze user feedback with NLP-powered sentiment detection.</p>
+            </div>
+            <div class="flex gap-2 bg-surface-container-low p-1 rounded-lg border border-outline-variant">
+              <button data-review-filter="all" type="button" class="px-4 py-1.5 rounded-lg bg-surface-container-lowest shadow-sm text-primary font-semibold text-body-sm">All Reviews</button>
+              <button data-review-filter="critical" type="button" class="px-4 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-highest transition-colors text-body-sm">Critical</button>
+              <button data-review-filter="unresolved" type="button" class="px-4 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-highest transition-colors text-body-sm">Unresolved</button>
+              <button data-review-filter="feature" type="button" class="px-4 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-highest transition-colors text-body-sm">Feature Requests</button>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-12 gap-gutter">
+          <div id="review-list" class="col-span-12 lg:col-span-8 space-y-stack-md">
+            <div class="bg-surface-container-lowest border border-outline-variant p-stack-lg rounded-lg review-card-hover transition-all duration-200">
+              <div class="flex justify-between items-start mb-stack-md">
+                <div class="flex gap-4 items-center">
+                  <div class="w-12 h-12 bg-secondary-fixed text-on-secondary-fixed-variant rounded-full flex items-center justify-center font-bold text-headline-sm">JD</div>
+                  <div>
+                    <h4 class="font-headline-md text-on-surface text-lg leading-tight">Jane Dawson</h4>
+                    <div class="flex items-center gap-2 mt-1">
+                      <div class="flex text-amber-400"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined text-[18px]">star</span></div>
+                      <span class="text-on-surface-variant font-label-md">2 hours ago</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex gap-2"><span class="px-3 py-1 bg-error-container text-on-error-container rounded-full font-label-sm uppercase flex items-center gap-1"><span class="material-symbols-outlined text-sm">bug_report</span> Bug</span><span class="px-3 py-1 bg-primary-fixed text-on-primary-fixed-variant rounded-full font-label-sm uppercase flex items-center gap-1"><span class="material-symbols-outlined text-sm">speed</span> Performance</span></div>
+              </div>
+              <p class="text-on-surface text-body-md mb-stack-lg leading-relaxed">The latest update seems to have slowed down the dashboard loading significantly. I’m experiencing 5–10 second delays when switching between the Overview and Trends pages. This used to be instantaneous.</p>
+              <div class="flex justify-between items-center pt-stack-md border-t border-outline-variant"><div class="flex gap-4"><button class="text-primary text-body-sm font-semibold flex items-center gap-1 hover:underline"><span class="material-symbols-outlined text-sm">reply</span> Reply</button><button class="text-on-surface-variant text-body-sm font-semibold flex items-center gap-1 hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-sm">task_alt</span> Resolve</button></div><button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">more_horiz</span></button></div>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant p-stack-lg rounded-lg review-card-hover transition-all duration-200">
+              <div class="flex justify-between items-start mb-stack-md">
+                <div class="flex gap-4 items-center">
+                  <div class="w-12 h-12 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-full flex items-center justify-center font-bold text-headline-sm">MK</div>
+                  <div>
+                    <h4 class="font-headline-md text-on-surface text-lg leading-tight">Marcus Knight</h4>
+                    <div class="flex items-center gap-2 mt-1">
+                      <div class="flex text-amber-400"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span></div>
+                      <span class="text-on-surface-variant font-label-md">6 hours ago</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex gap-2"><span class="px-3 py-1 bg-surface-container-highest text-on-surface-variant rounded-full font-label-sm uppercase flex items-center gap-1"><span class="material-symbols-outlined text-sm">palette</span> UX</span><span class="px-3 py-1 bg-secondary-fixed text-on-secondary-fixed-variant rounded-full font-label-sm uppercase flex items-center gap-1"><span class="material-symbols-outlined text-sm">add_circle</span> Feature</span></div>
+              </div>
+              <p class="text-on-surface text-body-md mb-stack-lg leading-relaxed">Absolutely loving the new AI Insights engine. It saved me hours of manual tagging today. One suggestion: would it be possible to export these insights directly to a PDF report?</p>
+              <div class="flex justify-between items-center pt-stack-md border-t border-outline-variant"><div class="flex gap-4"><button class="text-primary text-body-sm font-semibold flex items-center gap-1 hover:underline"><span class="material-symbols-outlined text-sm">reply</span> Reply</button><button class="text-on-surface-variant text-body-sm font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-sm">check_circle</span> Resolved</button></div><button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">more_horiz</span></button></div>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant p-stack-lg rounded-lg review-card-hover transition-all duration-200">
+              <div class="flex justify-between items-start mb-stack-md">
+                <div class="flex gap-4 items-center">
+                  <div class="w-12 h-12 bg-primary-fixed text-on-primary-fixed-variant rounded-full flex items-center justify-center font-bold text-headline-sm">SL</div>
+                  <div>
+                    <h4 class="font-headline-md text-on-surface text-lg leading-tight">Sarah Lin</h4>
+                    <div class="flex items-center gap-2 mt-1">
+                      <div class="flex text-amber-400"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined text-[18px]">star</span><span class="material-symbols-outlined text-[18px]">star</span><span class="material-symbols-outlined text-[18px]">star</span></div>
+                      <span class="text-on-surface-variant font-label-md">1 day ago</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex gap-2"><span class="px-3 py-1 bg-error-container text-on-error-container rounded-full font-label-sm uppercase flex items-center gap-1"><span class="material-symbols-outlined text-sm">warning</span> Critical</span><span class="px-3 py-1 bg-surface-container-highest text-on-surface-variant rounded-full font-label-sm uppercase flex items-center gap-1"><span class="material-symbols-outlined text-sm">palette</span> UX</span></div>
+              </div>
+              <p class="text-on-surface text-body-md mb-stack-lg leading-relaxed">The navigation sidebar is constantly disappearing on my screen. It makes it very difficult to switch between views. This is a significant blocker for my team’s workflow.</p>
+              <div class="flex justify-between items-center pt-stack-md border-t border-outline-variant"><div class="flex gap-4"><button class="text-primary text-body-sm font-semibold flex items-center gap-1 hover:underline"><span class="material-symbols-outlined text-sm">reply</span> Reply</button><button class="text-on-surface-variant text-body-sm font-semibold flex items-center gap-1 hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-sm">task_alt</span> Resolve</button></div><button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">more_horiz</span></button></div>
+            </div>
+          </div>
+          <aside class="col-span-12 lg:col-span-4 space-y-gutter">
+            <div class="bg-surface-container-lowest border border-outline-variant p-stack-lg rounded-lg">
+              <h4 class="font-headline-md text-on-surface mb-stack-md">Weekly Sentiment</h4>
+              <div class="h-4 w-full bg-surface-container-low rounded-full overflow-hidden flex mb-stack-sm"><div id="reviews-positive-bar" class="h-full bg-green-500" title="Positive"></div><div id="reviews-neutral-bar" class="h-full bg-amber-400" title="Neutral"></div><div id="reviews-negative-bar" class="h-full bg-error" title="Negative"></div></div>
+              <div class="flex justify-between font-label-md text-on-surface-variant"><div id="reviews-positive-label" class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-500"></span> 0% Positive</div><div id="reviews-negative-label" class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-error"></span> 0% Negative</div></div>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant p-stack-lg rounded-lg">
+              <div class="flex justify-between items-center mb-stack-md"><h4 class="font-headline-md text-on-surface">Trending Issues</h4><span class="material-symbols-outlined text-primary">analytics</span></div>
+              <ul id="reviews-trending-issues" class="space-y-4">
+                <li class="flex items-center justify-between"><div class="flex items-center gap-3"><div class="p-2 bg-error-container text-on-error-container rounded-lg"><span class="material-symbols-outlined text-xl">speed</span></div><div><p class="font-body-md text-on-surface font-semibold leading-none">Latency</p><p class="font-label-sm text-on-surface-variant">12 reports today</p></div></div><span class="text-error font-bold">+24%</span></li>
+                <li class="flex items-center justify-between"><div class="flex items-center gap-3"><div class="p-2 bg-secondary-fixed text-on-secondary-fixed-variant rounded-lg"><span class="material-symbols-outlined text-xl">login</span></div><div><p class="font-body-md text-on-surface font-semibold leading-none">Auth Flow</p><p class="font-label-sm text-on-surface-variant">8 reports today</p></div></div><span class="text-green-600 font-bold">-12%</span></li>
+                <li class="flex items-center justify-between"><div class="flex items-center gap-3"><div class="p-2 bg-primary-fixed text-on-primary-fixed-variant rounded-lg"><span class="material-symbols-outlined text-xl">layers</span></div><div><p class="font-body-md text-on-surface font-semibold leading-none">UI Layout</p><p class="font-label-sm text-on-surface-variant">5 reports today</p></div></div><span class="text-on-surface-variant font-bold">0%</span></li>
+              </ul>
+              <button id="reviews-full-report" type="button" class="w-full mt-stack-lg py-2 border border-primary text-primary font-semibold rounded-lg hover:bg-primary-fixed/10 transition-colors">View Full Report</button>
+            </div>
+            <div class="relative rounded-lg overflow-hidden h-64 border border-outline-variant"><div class="absolute inset-0 bg-gradient-to-t from-on-background/80 to-transparent p-stack-lg flex flex-col justify-end"><h5 class="text-on-primary font-headline-md">AI Pulse Summary</h5><p class="text-on-primary/80 text-body-sm mt-1">Users are generally praising the speed of 'Insight Extraction' but showing frustration with the mobile navigation drawer.</p></div></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="view-trends" class="view-panel hidden">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-lg flex flex-col justify-between">
+            <div>
+              <p class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1">Avg Sentiment <span class="material-symbols-outlined text-[16px]">info</span></p>
+              <h3 id="trend-average-sentiment" class="font-display-lg text-display-lg text-on-background mt-2">4.2</h3>
+            </div>
+            <div class="flex items-center gap-2 mt-4"><span class="bg-primary/10 text-primary px-2 py-0.5 rounded-full font-label-sm text-label-sm flex items-center"><span class="material-symbols-outlined text-[14px]">arrow_upward</span> 12%</span><span class="font-label-sm text-label-sm text-on-surface-variant">vs last 30 days</span></div>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-lg flex flex-col justify-between">
+            <div>
+              <p class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1">Total Reviews <span class="material-symbols-outlined text-[16px]">info</span></p>
+              <h3 id="trend-total-reviews" class="font-display-lg text-display-lg text-on-background mt-2">12,840</h3>
+            </div>
+            <div class="flex items-center gap-2 mt-4"><span class="bg-primary/10 text-primary px-2 py-0.5 rounded-full font-label-sm text-label-sm flex items-center"><span class="material-symbols-outlined text-[14px]">arrow_upward</span> 8.4%</span><span class="font-label-sm text-label-sm text-on-surface-variant">vs last 30 days</span></div>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-lg flex flex-col justify-between">
+            <div>
+              <p class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1">Active Issues <span class="material-symbols-outlined text-[16px]">info</span></p>
+              <h3 id="trend-active-issues" class="font-display-lg text-display-lg text-error mt-2">14</h3>
+            </div>
+            <div class="flex items-center gap-2 mt-4"><span id="trend-unresolved-count" class="bg-error/10 text-error px-2 py-0.5 rounded-full font-label-sm text-label-sm flex items-center"><span class="material-symbols-outlined text-[14px]">arrow_upward</span> 0</span><span class="font-label-sm text-label-sm text-on-surface-variant">unresolved issues</span></div>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden mt-stack-lg">
+          <div class="p-stack-lg border-b border-outline-variant flex justify-between items-center">
+            <div><h4 class="font-headline-md text-headline-md text-on-background">Sentiment Score Over Time</h4><p class="font-body-sm text-body-sm text-on-surface-variant">Correlation of user feedback with major software releases.</p></div>
+            <div class="flex gap-2"><button data-trend-range="day" class="px-4 py-1.5 bg-surface-container border border-outline-variant rounded-lg font-label-md text-label-md hover:bg-surface-container-high transition-colors">Day</button><button data-trend-range="week" class="px-4 py-1.5 bg-primary text-white rounded-lg font-label-md text-label-md">Week</button><button data-trend-range="month" class="px-4 py-1.5 bg-surface-container border border-outline-variant rounded-lg font-label-md text-label-md hover:bg-surface-container-high transition-colors">Month</button></div>
+          </div>
+          <div class="p-stack-lg relative h-[400px] chart-grid">
+            <div id="trend-chart-container" class="w-full h-full"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter mt-stack-lg">
+          <div class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-lg">
+            <div class="mb-stack-lg"><h4 class="font-headline-md text-headline-md text-on-background">Key Milestones</h4><p class="font-body-sm text-body-sm text-on-surface-variant">Version releases vs shift in user perspective.</p></div>
+            <div id="trend-milestones" class="space-y-stack-md relative before:absolute before:left-3 before:top-4 before:bottom-4 before:w-[2px] before:bg-outline-variant">
+              <div class="relative pl-10 group"><div class="absolute left-[10px] top-2 w-1.5 h-1.5 rounded-full bg-primary ring-4 ring-primary-fixed/20 z-10"></div><div class="bg-surface-container-low p-stack-md rounded-lg border border-transparent hover:border-primary-fixed-dim transition-all"><div class="flex justify-between items-start mb-2"><span class="font-label-md text-label-md font-bold text-primary">Version 2.1.0</span><span class="font-label-sm text-label-sm text-on-surface-variant">Oct 24, 2023</span></div><p class="font-body-sm text-body-sm text-on-surface">Hotfix for UI latency and dark mode flickering issues reported by power users.</p><div class="mt-3 flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[18px]">trending_up</span><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">+0.8 Sentiment shift post-launch</span></div></div></div>
+              <div class="relative pl-10 group"><div class="absolute left-[10px] top-2 w-1.5 h-1.5 rounded-full bg-error ring-4 ring-error-container/20 z-10"></div><div class="bg-surface-container-low p-stack-md rounded-lg border border-transparent hover:border-error-container transition-all"><div class="flex justify-between items-start mb-2"><span class="font-label-md text-label-md font-bold text-error">Version 2.0.4</span><span class="font-label-sm text-label-sm text-on-surface-variant">Oct 10, 2023</span></div><p class="font-body-sm text-body-sm text-on-surface">Major feature release: Cloud Sync. Introduced login regressions on some Safari versions.</p><div class="mt-3 flex items-center gap-2"><span class="material-symbols-outlined text-error text-[18px]">trending_down</span><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">-0.4 Sentiment shift post-launch</span></div></div></div>
+              <div class="relative pl-10 group"><div class="absolute left-[10px] top-2 w-1.5 h-1.5 rounded-full bg-outline z-10"></div><div class="bg-surface-container-low p-stack-md rounded-lg border border-transparent hover:border-outline-variant transition-all"><div class="flex justify-between items-start mb-2"><span class="font-label-md text-label-md font-bold text-on-surface-variant">Version 2.0.0</span><span class="font-label-sm text-label-sm text-on-surface-variant">Sep 28, 2023</span></div><p class="font-body-sm text-body-sm text-on-surface">Rebranding and Engine V2 rollout. Core analytical architecture changed.</p><div class="mt-3 flex items-center gap-2"><span class="material-symbols-outlined text-outline text-[18px]">horizontal_rule</span><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Neutral baseline established</span></div></div></div>
+            </div>
+          </div>
+          <div class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-lg">
+            <div class="mb-stack-lg"><h4 class="font-headline-md text-headline-md text-on-background">Daily Review Volume</h4><p class="font-body-sm text-body-sm text-on-surface-variant">Quantity of incoming feedback signals.</p></div>
+            <div id="trend-volume-chart" class="h-[300px] flex items-end justify-between gap-2 px-2">
+              <div class="group relative flex-1"><div class="bg-primary/20 h-[60%] rounded-t-sm group-hover:bg-primary transition-all"></div></div>
+              <div class="group relative flex-1"><div class="bg-primary/20 h-[45%] rounded-t-sm group-hover:bg-primary transition-all"></div></div>
+              <div class="group relative flex-1"><div class="bg-primary/20 h-[75%] rounded-t-sm group-hover:bg-primary transition-all"></div></div>
+              <div class="group relative flex-1"><div class="bg-primary h-[95%] rounded-t-sm"></div><div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-1 rounded opacity-100">850</div></div>
+              <div class="group relative flex-1"><div class="bg-primary/20 h-[55%] rounded-t-sm group-hover:bg-primary transition-all"></div></div>
+              <div class="group relative flex-1"><div class="bg-primary/20 h-[40%] rounded-t-sm group-hover:bg-primary transition-all"></div></div>
+              <div class="group relative flex-1"><div class="bg-primary/20 h-[65%] rounded-t-sm group-hover:bg-primary transition-all"></div></div>
+              <div class="group relative flex-1"><div class="bg-primary/20 h-[50%] rounded-t-sm group-hover:bg-primary transition-all"></div></div>
+              <div class="group relative flex-1"><div class="bg-primary/20 h-[80%] rounded-t-sm group-hover:bg-primary transition-all"></div></div>
+              <div class="group relative flex-1"><div class="bg-primary/20 h-[30%] rounded-t-sm group-hover:bg-primary transition-all"></div></div>
+            </div>
+            <div id="trend-volume-labels" class="mt-4 flex justify-between px-2 font-label-sm text-label-sm text-on-surface-variant"></div>
+            <div class="mt-stack-lg p-stack-md bg-secondary-container/5 rounded-lg border border-secondary-container/10"><p id="trend-volume-insight" class="font-body-sm text-body-sm text-secondary flex items-center gap-2"></p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-ai-insights" class="view-panel hidden">
+        <section class="mb-stack-xl">
+          <div class="max-w-4xl">
+            <h2 id="insight-title" class="font-display-lg text-display-lg mb-stack-sm text-on-background">AI Insights</h2>
+            <p id="insight-description" class="font-body-lg text-body-lg text-on-surface-variant mb-stack-lg max-w-2xl">Query your organization's entire sentiment landscape using RAG-powered intelligence.</p>
+            <div class="relative group">
+              <div class="absolute -inset-1 bg-gradient-to-r from-primary to-secondary-container rounded-xl blur opacity-15 group-focus-within:opacity-30 transition duration-500"></div>
+              <div class="relative bg-white border border-outline-variant rounded-xl flex items-center p-stack-sm shadow-sm">
+                <span class="material-symbols-outlined ml-stack-sm text-primary">auto_awesome</span>
+                <input id="insight-query-input" class="flex-1 bg-transparent border-none focus:ring-0 font-body-lg px-stack-md text-on-surface" placeholder="Ask the Data: 'Why are churn rates increasing in the APAC region?'" type="text"/>
+                <button id="generate-insight-button" class="bg-primary text-on-primary px-stack-lg py-stack-sm rounded-lg font-label-md text-label-md hover:bg-primary-container transition-colors flex items-center gap-stack-sm">Generate Insight <span class="material-symbols-outlined text-[18px]">arrow_forward</span></button>
+              </div>
+              <div class="mt-stack-md flex items-center gap-stack-sm">
+                <input id="review-upload-input" type="file" accept=".csv" class="hidden" />
+                <button id="upload-reviews-button" type="button" class="bg-secondary text-on-secondary px-stack-lg py-stack-sm rounded-lg font-label-md text-label-md hover:bg-secondary-container transition-colors">Upload Reviews</button>
+                <span id="upload-status" class="text-body-sm text-on-surface-variant"></span>
+              </div>
+            </div>
+          </section>
+
+        <section class="mb-stack-xl">
+          <div class="flex items-center justify-between mb-stack-lg"><h3 class="font-headline-md text-headline-md">Top 3 UX Improvements</h3><button class="text-primary font-label-md text-label-md hover:underline">View Roadmap</button></div>
+          <div id="insight-response" class="mb-stack-md"></div>
+          <div id="insights-list" class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+            <div class="glass-card p-stack-lg rounded-xl flex flex-col hover:border-primary/30 transition-all group">
+              <div class="flex items-start justify-between mb-stack-md">
+                <div class="w-12 h-12 bg-primary-fixed/30 text-primary rounded-lg flex items-center justify-center"><span class="material-symbols-outlined">login</span></div>
+                <span class="bg-error-container text-on-error-container px-stack-sm py-0.5 rounded-full font-label-sm text-label-sm">High Priority</span>
+              </div>
+              <h4 class="font-headline-sm text-[18px] font-bold mb-stack-sm">Redesign Login Flow</h4>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mb-stack-lg flex-1">42% of support tickets report friction during 2FA setup. Simplify the multi-factor handshake to reduce abandonment during onboarding.</p>
+              <a class="flex items-center gap-stack-xs text-primary font-label-md text-label-md group-hover:gap-stack-sm transition-all" href="#">View Evidence <span class="material-symbols-outlined text-[16px]">open_in_new</span></a>
+            </div>
+            <div class="glass-card p-stack-lg rounded-xl flex flex-col hover:border-primary/30 transition-all group">
+              <div class="flex items-start justify-between mb-stack-md">
+                <div class="w-12 h-12 bg-secondary-fixed/30 text-secondary rounded-lg flex items-center justify-center"><span class="material-symbols-outlined">search</span></div>
+                <span class="bg-surface-container-highest text-on-surface-variant px-stack-sm py-0.5 rounded-full font-label-sm text-label-sm">Medium</span>
+              </div>
+              <h4 class="font-headline-sm text-[18px] font-bold mb-stack-sm">Search Filter Hierarchy</h4>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mb-stack-lg flex-1">Users are struggling with “hidden” filters in mobile view. Correlated with 15% lower search success rates on iOS devices.</p>
+              <a class="flex items-center gap-stack-xs text-primary font-label-md text-label-md group-hover:gap-stack-sm transition-all" href="#">View Evidence <span class="material-symbols-outlined text-[16px]">open_in_new</span></a>
+            </div>
+            <div class="glass-card p-stack-lg rounded-xl flex flex-col hover:border-primary/30 transition-all group">
+              <div class="flex items-start justify-between mb-stack-md">
+                <div class="w-12 h-12 bg-tertiary-fixed/30 text-tertiary rounded-lg flex items-center justify-center"><span class="material-symbols-outlined">payments</span></div>
+                <span class="bg-error-container text-on-error-container px-stack-sm py-0.5 rounded-full font-label-sm text-label-sm">Critical</span>
+              </div>
+              <h4 class="font-headline-sm text-[18px] font-bold mb-stack-sm">Checkout Latency</h4>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mb-stack-lg flex-1">Payment processing is exceeding 8s in the EU zone. Semantic analysis shows frustration and timeout keywords increasing.</p>
+              <a class="flex items-center gap-stack-xs text-primary font-label-md text-label-md group-hover:gap-stack-sm transition-all" href="#">View Evidence <span class="material-symbols-outlined text-[16px]">open_in_new</span></a>
+            </div>
+          </div>
+        </section>
+
+        <div class="bento-grid">
+          <div class="col-span-12 lg:col-span-8 glass-card p-stack-lg rounded-xl">
+            <div class="flex items-center justify-between mb-stack-lg">
+              <div><h3 class="font-headline-md text-headline-md">Correlated Sentiment Trend</h3><p class="font-body-sm text-body-sm text-on-surface-variant">AI Prediction vs. Actual User Sentiment (30-day window)</p></div>
+              <div class="flex gap-stack-md"><div class="flex items-center gap-stack-xs"><span class="w-3 h-3 rounded-full bg-primary"></span><span class="font-label-sm text-label-sm">Actual</span></div><div class="flex items-center gap-stack-xs"><span class="w-3 h-3 rounded-full bg-secondary border-2 border-secondary/20"></span><span class="font-label-sm text-label-sm">AI Predicted</span></div></div>
+            </div>
+            <div class="h-[300px] w-full relative pt-stack-xl overflow-hidden">
+              <svg id="ai-sentiment-chart" class="w-full h-full block" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="Actual and predicted sentiment chart"></svg>
+              <div class="absolute -left-8 top-0 h-full flex flex-col justify-between text-[10px] text-outline font-label-sm uppercase"><span>1.0</span><span>0.5</span><span>0.0</span><span>-0.5</span><span>-1.0</span></div>
+            </div>
+          </div>
+          <div class="col-span-12 lg:col-span-4 glass-card p-stack-lg rounded-xl bg-surface-container-low/50">
+            <div class="flex items-center gap-stack-sm mb-stack-lg"><span class="material-symbols-outlined text-primary">hub</span><h3 class="font-headline-sm text-headline-sm">Logic Context (RAG)</h3></div>
+            <div class="space-y-stack-lg">
+              <div>
+                <div class="flex justify-between items-center mb-stack-xs"><span class="font-label-md text-label-md">Vector Store</span><span class="text-primary font-label-sm text-label-sm">Operational</span></div>
+                <div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full w-[94%]"></div></div>
+                <p class="font-label-sm text-label-sm text-on-surface-variant mt-stack-sm">1.2M embeddings indexed. Re-indexing in 4h.</p>
+              </div>
+              <div>
+                <span class="font-label-md text-label-md block mb-stack-sm">Connected Sources</span>
+                <div class="flex flex-wrap gap-stack-sm">
+                  <div class="flex items-center gap-stack-xs bg-white border border-outline-variant px-stack-sm py-1 rounded"><span class="material-symbols-outlined text-[16px]">apps</span><span class="font-label-sm text-label-sm">App Store</span></div>
+                  <div class="flex items-center gap-stack-xs bg-white border border-outline-variant px-stack-sm py-1 rounded"><span class="material-symbols-outlined text-[16px]">support_agent</span><span class="font-label-sm text-label-sm">Zendesk</span></div>
+                  <div class="flex items-center gap-stack-xs bg-white border border-outline-variant px-stack-sm py-1 rounded"><span class="material-symbols-outlined text-[16px]">chat</span><span class="font-label-sm text-label-sm">Twitter (X)</span></div>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-stack-md pt-stack-sm border-t border-outline-variant"><div><p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Latency</p><p class="font-headline-md text-headline-md text-primary">240ms</p></div><div><p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Precision</p><p class="font-headline-md text-headline-md text-primary">98.2%</p></div></div>
+              <button class="w-full py-stack-sm border border-primary text-primary rounded-lg font-label-md text-label-md hover:bg-primary-fixed/10 transition-colors">Inspect System Logs</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const viewSections = {
+      overview: document.getElementById('view-overview'),
+      reviews: document.getElementById('view-reviews'),
+      trends: document.getElementById('view-trends'),
+      'ai-insights': document.getElementById('view-ai-insights')
+    };
+
+    function setActiveView(view) {
+      Object.entries(viewSections).forEach(([key, section]) => {
+        if (section) {
+          section.classList.toggle('hidden', key !== view);
+        }
+      });
+      document.querySelectorAll('[data-nav-link]').forEach(link => {
+        const isActive = link.getAttribute('data-nav-link') === view;
+        link.classList.toggle('text-primary', isActive);
+        link.classList.toggle('border-primary', isActive);
+        link.classList.toggle('bg-primary-fixed/10', isActive);
+        link.classList.toggle('text-on-surface-variant', !isActive);
+        link.classList.toggle('hover:bg-surface-container-high', !isActive);
+        link.classList.toggle('border-l-4', isActive);
+      });
+      document.body.dataset.page = view;
+      document.body.dataset.activeView = view;
+      window.history.replaceState({}, '', '/' + (view === 'overview' ? '' : view));
+      if (window.loadDashboardView) {
+        window.loadDashboardView(view);
+      }
+    }
+
+    document.querySelectorAll('[data-nav-link]').forEach(link => {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        const view = link.getAttribute('data-nav-link');
+        setActiveView(view);
+      });
+    });
+
+    const initialView = (window.location.pathname.replace(/\/+$/, '').split('/').pop() || 'overview').replace(/^\//, '');
+    const matchedView = viewSections[initialView] ? initialView : 'overview';
+    setActiveView(matchedView);
+
+    document.querySelectorAll('.review-card-hover').forEach(card => {
+      card.addEventListener('mouseenter', () => { card.style.transform = 'translateY(-2px)'; });
+      card.addEventListener('mouseleave', () => { card.style.transform = 'translateY(0)'; });
+    });
+
+    document.querySelectorAll('.bg-surface-container-low button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.bg-surface-container-low button').forEach(b => {
+          b.classList.remove('bg-surface-container-lowest', 'shadow-sm', 'text-primary', 'font-semibold');
+          b.classList.add('text-on-surface-variant', 'hover:bg-surface-container-highest');
+        });
+        btn.classList.add('bg-surface-container-lowest', 'shadow-sm', 'text-primary', 'font-semibold');
+        btn.classList.remove('text-on-surface-variant', 'hover:bg-surface-container-highest');
+      });
+    });
+  </script>
+  <script src="/static/main.js" onerror="this.onerror=null;this.src='../backend/static/main.js'"></script>
+</body>
+</html>

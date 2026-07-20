@@ -1,0 +1,8 @@
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='pypi.org', port=443): Read timed out. (read timeout=15)")': /simple/pandas/
+WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='pypi.org', port=443): Read timed out. (read timeout=15)")': /simple/pandas/
+ERROR: Could not install packages due to an OSError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\Preethi\\Downloads\\stitch_app_store_sentiment_dashboard\\.venv\\Lib\\site-packages\\requests_toolbelt\\adapters\\appengine.py'
+Check the permissions.
+
+
+[notice] A new release of pip is available: 24.3.1 -> 26.1.2
+[notice] To update, run: C:\Users\Preethi\Downloads\stitch_app_store_sentiment_dashboard\.venv\Scripts\python.exe -m pip install --upgrade pip
